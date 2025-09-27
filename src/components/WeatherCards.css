@@ -1,0 +1,91 @@
+/* Base styles provided by you */
+.cards-container {
+  display: flex;
+  justify-content: center; /* Changed to center for better alignment */
+  flex-wrap: wrap;
+  margin: 20px;
+  gap: 20px; /* Added gap for consistent spacing */
+}
+
+.weather-card {
+  background: rgba(255, 255, 255, 0.1); /* Made slightly less transparent */
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.2); /* Added a subtle border */
+  padding: 25px;
+  width: 250px; /* Increased width for more content */
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  margin: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: #fff; /* Set default text color to white */
+  display: flex;
+  flex-direction: column;
+}
+
+.weather-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Kept this rule as requested */
+.weather-card img {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 15px; /* Centered the image */
+}
+
+/* --- NEW STYLES --- */
+
+/* Title for the page */
+.page-title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 2rem;
+  color: #fff;
+}
+
+/* Card content styling */
+.card-type {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #3498db;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 8px;
+}
+
+.card-name {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  min-height: 3rem; /* Helps align cards with different name lengths */
+}
+
+.card-location {
+  font-size: 0.9rem;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+  line-height: 1.4;
+}
+
+.card-number {
+  font-size: 1.1rem;
+  color: #e74c3c;
+  font-weight: 700;
+  margin-top: auto; /* Pushes the number to the bottom */
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.card-number a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.card-number a:hover {
+  color: #ff7675; /* Highlight color on hover */
+}
