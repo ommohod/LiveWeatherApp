@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import Swal from 'sweetalert2';
 import { useNavigate } from 'react-router-dom';
-import { ToastContainer, toast } from 'react-toastify'; // NEW: Import toast components
-import 'react-toastify/dist/ReactToastify.css'; // NEW: Import toast styles
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
-// --- CSS STYLES ---
 const AllStyles = () => (
   <style>{`
     :root {
@@ -41,12 +40,14 @@ const AllStyles = () => (
     .emergency-btn { position: fixed; right: 20px; bottom: 20px; padding: 15px 25px; background-color: #e74c3c; color: white; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
   `}</style>
 );
+
 const Rain = () => <div className="rain-container">{[...Array(100)].map((_, i) => <div key={i} className="drop" style={{ left: `${Math.random() * 100}%`, animationDelay: `${Math.random() * 2}s` }} />)}</div>;
 const AnimatedClouds = () => <div className="clouds-container"><div className="cloud" style={{ width: '250px', height: '80px', top: '15%', animationDuration: '75s' }} /></div>;
 const Sun = () => <div className="sun-container"><div className="sun" /></div>;
 
-const API_KEY = '5c96da64a6e14d1ab7070bfd2cd11b50';
-const API_URL = 'http://api.weatherbit.io/v2.0/current';
+// ✅ Use env variable
+const API_KEY = process.env.REACT_APP_WEATHERBIT_KEY;
+const API_URL = 'https://api.weatherbit.io/v2.0/current';
 
 const getWeatherType = (code) => {
   if (code >= 200 && code < 300) return 'thunderstorm';
@@ -65,7 +66,7 @@ const Weather = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("Requesting location access...");
   const navigate = useNavigate();
-  const [initialLoad, setInitialLoad] = useState(true); // To prevent toast on first load
+  const [initialLoad, setInitialLoad] = useState(true);
 
   useEffect(() => {
     navigator.geolocation.getCurrentPosition(
@@ -75,7 +76,12 @@ const Weather = () => {
   }, []);
 
   useEffect(() => {
+    if (!API_KEY) {
+      setError("Missing Weatherbit API key. Set REACT_APP_WEATHERBIT_KEY.");
+      return;
+    }
     if (!location && !city) return;
+
     const controller = new AbortController();
     const fetchWeatherData = async () => {
       setLoading(true);
@@ -104,17 +110,14 @@ const Weather = () => {
     return () => controller.abort();
   }, [location, city]);
 
-  // NEW: useEffect hook to show toast notifications on weather updates
   useEffect(() => {
     if (weatherData) {
       if (initialLoad) {
-        setInitialLoad(false); // Don't show toast on the very first load
+        setInitialLoad(false);
         return;
       }
-      
       const weatherType = getWeatherType(weatherData.weather.code);
       const message = `Weather in ${weatherData.city_name}: ${weatherData.weather.description}`;
-      
       switch (weatherType) {
         case 'rain':
         case 'thunderstorm':
@@ -136,7 +139,12 @@ const Weather = () => {
     }
   }, [weatherData]);
 
-  const handleSearch = () => { if (inputCity.trim()) { setLocation(null); setCity(inputCity.trim()); } };
+  const handleSearch = () => {
+    if (inputCity.trim()) {
+      setLocation(null);
+      setCity(inputCity.trim());
+    }
+  };
   const handleKeyPress = (e) => e.key === 'Enter' && handleSearch();
   const handleEmergencyClick = () => navigate('/nearby');
 
@@ -145,16 +153,22 @@ const Weather = () => {
   return (
     <>
       <AllStyles />
-      <ToastContainer position="top-right" autoClose={5000} hideProgressBar={false} newestOnTop={false} closeOnClick rtl={false} pauseOnFocusLoss draggable pauseOnHover />
+      <ToastContainer position="top-right" autoClose={5000} />
       <div className={`weather-container ${weatherType}`}>
         {weatherType === 'clear' && <Sun />}
         {['rain', 'clouds', 'thunderstorm', 'snow'].includes(weatherType) && <AnimatedClouds />}
         {weatherType === 'rain' && <Rain />}
-        
+
         <div className="content">
           <h2>Weather Dashboard</h2>
           <div className="input-section">
-            <input type="text" value={inputCity} onChange={(e) => setInputCity(e.target.value)} onKeyPress={handleKeyPress} placeholder="Enter city..." />
+            <input
+              type="text"
+              value={inputCity}
+              onChange={(e) => setInputCity(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="Enter city..."
+            />
             <button onClick={handleSearch} disabled={loading}>{loading ? 'Loading...' : 'Search'}</button>
           </div>
           {error && <p className="error-message">{error}</p>}
