@@ -1,4 +1,7 @@
 /* Container */
+@import "leaflet/dist/leaflet.css";
+
+/* Container */
 .container {
   position: relative;
   min-height: 100vh;
