@@ -46,7 +46,7 @@ const AnimatedClouds = () => <div className="clouds-container"><div className="c
 const Sun = () => <div className="sun-container"><div className="sun" /></div>;
 
 const API_KEY = '5c96da64a6e14d1ab7070bfd2cd11b50';
-const API_URL = 'http://api.weatherbit.io/v2.0/current';
+const API_URL = 'https://api.weatherbit.io/v2.0/current';
 
 const getWeatherType = (code) => {
   if (code >= 200 && code < 300) return 'thunderstorm';
