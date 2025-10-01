@@ -45,8 +45,12 @@ const Rain = () => <div className="rain-container">{[...Array(100)].map((_, i) =
 const AnimatedClouds = () => <div className="clouds-container"><div className="cloud" style={{ width: '250px', height: '80px', top: '15%', animationDuration: '75s' }} /></div>;
 const Sun = () => <div className="sun-container"><div className="sun" /></div>;
 
+<<<<<<< HEAD
 // ✅ Use env variable
 const API_KEY = process.env.REACT_APP_WEATHERBIT_KEY;
+=======
+const API_KEY = '5c96da64a6e14d1ab7070bfd2cd11b50';
+>>>>>>> 28a8418a308c6dd9d1b049f6264378b8d441034d
 const API_URL = 'https://api.weatherbit.io/v2.0/current';
 
 const getWeatherType = (code) => {
